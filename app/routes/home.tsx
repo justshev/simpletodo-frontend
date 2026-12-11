@@ -1,13 +1,7 @@
+import { redirect } from "react-router";
+import { privateHeaders, readToken } from "../api.server";
 import type { Route } from "./+types/home";
-import { Welcome } from "../welcome/welcome";
 
-export function meta({}: Route.MetaArgs) {
-  return [
-    { title: "New React Router App" },
-    { name: "description", content: "Welcome to React Router!" },
-  ];
-}
-
-export default function Home() {
-  return <Welcome />;
+export async function loader({ request }: Route.LoaderArgs) {
+  return redirect(await readToken(request) ? "/todos" : "/login", { headers: privateHeaders });
 }

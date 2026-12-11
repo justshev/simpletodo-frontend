@@ -1,87 +1,27 @@
-# Welcome to React Router!
+# Simple Todo
 
-A modern, production-ready template for building full-stack React applications using React Router.
+Frontend React Router. Halaman `/login` dan `/register` memakai email dan kata sandi. Di `/todos`, pengguna dapat menambah, mengedit, mencentang, dan menghapus tugas milik akunnya.
 
-[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/remix-run/react-router-templates/tree/main/default)
+## Docker Compose
 
-## Features
+Jalankan dari direktori `simpletodoapp`. Siapkan `backend/.env` sesuai [panduan backend](../backend/README.md), lalu jalankan:
 
-- 🚀 Server-side rendering
-- ⚡️ Hot Module Replacement (HMR)
-- 📦 Asset bundling and optimization
-- 🔄 Data loading and mutations
-- 🔒 TypeScript by default
-- 🎉 TailwindCSS for styling
-- 📖 [React Router docs](https://reactrouter.com/)
-
-## Getting Started
-
-### Installation
-
-Install the dependencies:
-
-```bash
-npm install
+```sh
+docker compose -f backend/compose.yaml up --build -d --wait
+docker compose -f simpletodo/compose.yaml up --build -d
 ```
 
-### Development
+Buka [http://localhost:3000](http://localhost:3000). Server frontend mengirim permintaan ke Express melalui jaringan Docker. Browser menggunakan cookie sesi HttpOnly.
 
-Start the development server with HMR:
+Untuk EC2, arahkan reverse proxy HTTPS ke port 3000 pada loopback host. Set `APP_ORIGIN` ke origin publik tanpa garis miring penutup dan set `COOKIE_SECURE=true` pada variabel Compose frontend. Jika proyek backend memakai nama jaringan berbeda, isi `BACKEND_NETWORK` dengan nama jaringan tersebut.
 
-```bash
+## Pengembangan lokal
+
+Jalankan backend pada port 4000. Dari direktori `simpletodo`, gunakan Node.js 24:
+
+```sh
+npm ci
 npm run dev
 ```
 
-Your application will be available at `http://localhost:5173`.
-
-## Building for Production
-
-Create a production build:
-
-```bash
-npm run build
-```
-
-## Deployment
-
-### Docker Deployment
-
-To build and run using Docker:
-
-```bash
-docker build -t my-app .
-
-# Run the container
-docker run -p 3000:3000 my-app
-```
-
-The containerized application can be deployed to any platform that supports Docker, including:
-
-- AWS ECS
-- Google Cloud Run
-- Azure Container Apps
-- Digital Ocean App Platform
-- Fly.io
-- Railway
-
-### DIY Deployment
-
-If you're familiar with deploying Node applications, the built-in app server is production-ready.
-
-Make sure to deploy the output of `npm run build`
-
-```
-├── package.json
-├── package-lock.json (or pnpm-lock.yaml, or bun.lockb)
-├── build/
-│   ├── client/    # Static assets
-│   └── server/    # Server-side code
-```
-
-## Styling
-
-This template comes with [Tailwind CSS](https://tailwindcss.com/) already configured for a simple default starting experience. You can use whatever CSS framework you prefer.
-
----
-
-Built with ❤️ using React Router.
+Buka [http://localhost:5173](http://localhost:5173). Jika API memakai port berbeda, jalankan dengan `API_ORIGIN=http://127.0.0.1:PORT npm run dev`.
